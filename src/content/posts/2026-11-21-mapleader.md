@@ -9,16 +9,16 @@ category: nvim配置
 series: nvim配置
 slug: mapleader
 ---
-- nvim配置里的mapleader是一个自定义的前缀键，就像dd,db,diw,其中d就是前缀键。\
+- nvim配置里的mapleader是一个自定义的前缀键，类似dd,db,diw里先按d再等后续动作的感觉（严格说d是操作符，这里只是类比）。\
   - 在配置中定义leader
-  ```bash
-  # 把空格设置成leader
+  ```lua
+  -- 把空格设置成leader
   vim.g.mapleader = " "
   ```
   - 使用leader
-  ```bash
-  # 在normal模式下把空格z这个快捷键设置成撤销的功能
+  ```lua
+  -- 在normal模式下把空格z这个快捷键设置成撤销的功能
   vim.keymap.set("n", "<leader>z", "<Cmd>undo<CR>")
   ```
 - 这套机制是怎么工作的？\
-  nvim遇到<leader>这个预留的标记会去读取全局的mapleader这个变量，只要设置一下，就会自动去使用。
+  nvim在定义映射时就会把<leader>展开替换成当时mapleader的值，不是按键时才去读取。所以mapleader必须在定义映射之前设置好，之后再改不会影响已有映射——这是最常见的坑。
